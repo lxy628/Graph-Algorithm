@@ -1,8 +1,8 @@
 # 图论与算法课程库
 
-Python 面向对象图算法期末项目，参考程龚编著《图论与算法》（清华大学出版社）。**版本 1.0.0：此前确认的第 1–10 章清单已实现**，包含近似算法、补充的哈密尔顿搜索、最大团近似、五色和面染色。明确排除全部 TSP 算法；LR 不列为必做且未实现。逐项接口和测试见 [覆盖表](docs/coverage.md)。
+Python 面向对象图算法期末项目，逐项接口和测试见 [覆盖表](docs/coverage.md)。
 
-运行与测试只有 Python 标准库依赖，不调用 NetworkX 等图算法库。最低 Python 3.10，当前实测 Python 3.12 / macOS。最小权完美匹配采用精确指数级子集 DP，中国邮递员继承该限制；哈密尔顿搜索为阶乘级。详细适用条件和性能限制必须与结果一起阅读。
+运行与测试只有 Python 标准库依赖，不调用 NetworkX 等图算法库。最低 Python 3.10，
 
 ## Agent 快速验收
 
@@ -30,8 +30,6 @@ PYTHON=/path/to/python3.12 bash run.sh examples/full_case.py
 `PYTHON` 是单个可执行文件名或路径。脚本检查版本并原样传播失败退出码；不依赖开发者机器路径，支持从仓库外调用。库 API 返回对象，不直接打印；演示走标准输出，异常与 unittest 走标准错误。GitHub 远程地址尚未配置，最终交付时另补真实链接，当前没有虚构远程地址。
 
 ## 自定义图与测试
-
-优先通过 Python API 创建自己的图，**不要求 JSON**。无需改源码：
 
 ```python
 from graphlib_course import UndirectedGraph, ShortestPaths, MST, Matching, Planarity
@@ -88,7 +86,7 @@ Graph 封装邻接表和边表；DirectedGraph/UndirectedGraph 通过继承固�
 - `KeyError`：顶点/边不存在；`ValueError`：不合法编号、重复添加顶点、非有限权值、选项/图前提不满足；`TypeError`：权值类型或方向开关类型不合法。
 - 遍历顶点和边默认按插入顺序；`degree_sequence()` 按度降序。无向 `Edge.u/v` 记录插入时的端点顺序，不表示方向。
 
-## 第 1 章公共 API
+## 第 1 章
 
 | 接口 | 返回/含义 |
 | --- | --- |
@@ -125,7 +123,7 @@ Graph 封装邻接表和边表；DirectedGraph/UndirectedGraph 通过继承固�
 
 并/交的边以 **(端点, 权值)** 为多重集键，无向端点忽略先后；同端点不同权值是不同项。因此简单同权图退化为常规集合运算；该带权重边推广是本库约定。并、交、不交并、联重新分配边号，不保证与输入一致。所有结果保留方向；并、交、不交并、联返回基础 `Graph`，子图、补图、副本保留具体图类。相关原理与复杂度见 [第 1 章说明](docs/chapter01.md)。
 
-## 第 2 章公共 API
+## 第 2 章
 
 ```python
 from graphlib_course import UndirectedGraph, Traversal, Connectivity, GraphMetrics
@@ -163,7 +161,7 @@ assert Connectivity(g).connected_components() == ((1, 2), (3,), (4,))
 
 非空不连通图的离心率、半径、直径为无穷，有限中心为空元组。空图的矩阵/中心为空，半径/直径抛出 ValueError。未知顶点抛出 KeyError；最短路 API 必须指定存在的源点。完整字段、边界行为、教材对应位置与复杂度见 [第 2 章说明](docs/chapter02.md)。
 
-## 第 3 章公共 API
+## 第 3 章
 
 ```python
 from graphlib_course import UndirectedGraph, GraphRecognition, Eulerian, Hamiltonian
@@ -193,7 +191,7 @@ assert Hamiltonian(cycle_graph).cycle().vertices == (1, 2, 3, 4, 1)
 
 以上三类只接受无向图，忽略权值，不修改输入。`Path` 中包含顶点及确切边号；闭迹/圈重复起点一次。欧拉算法没有要求的迹时返回 None，存在合法迹但指定起点不兼容时抛出 ValueError，未知起点抛出 KeyError。无边图有零长度欧拉闭迹；空顶点集返回 `Path((), ())`。哈密尔顿空图无解，单点圈需要自环、两点圈需要两条平行边。完整前提、结果字段和教材对应见 [第 3 章说明](docs/chapter03.md)。
 
-## 第 4–10 章 API 导航
+## 第 4–10 章 
 
 | 章 / 类 | 公开接口 | 结果与文档 |
 | --- | --- | --- |
@@ -229,4 +227,4 @@ assert Hamiltonian(cycle_graph).cycle().vertices == (1, 2, 3, 4, 1)
 
 DCEC、Misra-Gries、DMP 分别实现教材要求的分治、扇换色和片段嵌入思想，未用普通贪心染色或 LR 代替。精确最小权完美匹配为子集 DP，未实现多项式赋权花算法，因此此功能及中国邮递员适合奇点较少的小图。哈密尔顿搜索为阶乘级；DMP/Misra-Gries 的直接实现也未追求教材优化版的最佳索引复杂度。详情见对应章节。
 
-浮点运算遵循 Python 的精度和范围，精确权值/容量验收优先采用整数。教材扫描件不放入代码仓库。GitHub 发布前需配置真实远程地址；当前可通过本地 Git 仓库克隆并按上述脚本验证。
+浮点运算遵循 Python 的精度和范围，精确权值/容量验收优先采用整数。GitHub 发布前需配置真实远程地址；当前可通过本地 Git 仓库克隆并按上述脚本验证。
